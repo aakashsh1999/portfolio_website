@@ -65,6 +65,10 @@ const Navbar = () => {
           </ul>
 
           <div className="nav__actions">
+            <Link to="contact" spy smooth offset={-72} className="nav__availability">
+              <i />
+              Available for work
+            </Link>
             <button
               type="button"
               className="theme-toggle"

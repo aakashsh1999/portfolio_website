@@ -5,16 +5,12 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1017" />
+    <meta name="theme-color" content="#fbf9f4" />
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("portfolio-theme");
-          if (!t) {
-            t = window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
-          }
+          var t = localStorage.getItem("portfolio-theme-v2");
+          if (t !== "dark") t = "light";
           document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
       })();
@@ -41,8 +37,8 @@
       />
     </noscript>
     <style>
-      html[data-theme="dark"] { background: #070b12; }
-      html[data-theme="light"] { background: #f5f7fb; }
+      html[data-theme="dark"] { background: #0b0e13; }
+      html[data-theme="light"] { background: #fbf9f4; }
     </style>
     <title>Akash Sharma — Portfolio</title>
   </head>
