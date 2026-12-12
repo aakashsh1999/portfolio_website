@@ -8,6 +8,7 @@ import Logo from "./Logo";
 const links = [
   { name: "Home", route: "home" },
   { name: "Work", route: "projects" },
+  { name: "Brands", route: "brands" },
   { name: "Experience", route: "experience" },
   { name: "About", route: "about" },
   { name: "Contact", route: "contact" },

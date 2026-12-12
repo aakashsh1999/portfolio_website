@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Home from "./views/Home";
 import About from "./views/About";
 import Projects from "./views/Projects";
+import Brands from "./views/Brands";
 import Contact from "./views/Contact";
 import Experience from "./views/Experience";
 import Showcase from "./views/Showcase";
@@ -36,6 +37,7 @@ function App() {
           <Home />
           <Marquee />
           <Projects />
+          <Brands />
           <Showcase />
           <Stats />
           <Experience />

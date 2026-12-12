@@ -1125,6 +1125,48 @@ textarea {
   }
 }
 
+/* Brands */
+.brand-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.brand-chip {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.brand-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+  .brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .brand-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* Experience */
 .experience__list {
   list-style: none;
@@ -2066,6 +2108,17 @@ textarea {
   .project-row:hover .project-row__copy h3,
   .project-row:hover .project-row__cta {
     transform: none;
+  }
+
+  /* Brands */
+  .brand-grid {
+    gap: 0.55rem;
+  }
+
+  .brand-chip {
+    min-height: 54px;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
   }
 
   /* Project cards */
