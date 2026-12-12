@@ -1,40 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { heliumAttrs } from "../helium-animation/utils";
 
 const Card = ({ project, large = false }) => {
-  const mediaRef = useRef(null);
-  const imgRef = useRef(null);
-
-  useEffect(() => {
-    const media = mediaRef.current;
-    const img = imgRef.current;
-    if (!media || !img) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
-
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const rect = media.getBoundingClientRect();
-      const view = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > view) return;
-      const p = (rect.top + rect.height / 2 - view / 2) / view;
-      img.style.transform = `scale(1.12) translateY(${p * -18}px)`;
-    };
-    const onScroll = () => {
-      // Coalesce scroll events into one paint per frame
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
   if (!project) return null;
 
   return (
@@ -45,13 +12,14 @@ const Card = ({ project, large = false }) => {
         transitionSettings: { duration: 0.7 },
       })}
     >
-      <div className="project-card__media" ref={mediaRef}>
+      <div className="project-card__media">
         <img
-          ref={imgRef}
           src={project.image}
           alt={project.title}
           loading="lazy"
           decoding="async"
+          width="1400"
+          height="875"
         />
         <div className="project-card__shade" />
         <span className="project-card__badge">
@@ -81,9 +49,7 @@ const Card = ({ project, large = false }) => {
               rel="noreferrer"
               className="btn btn--primary"
             >
-              {project.category === "noise" || project.liveUrl.includes("http")
-                ? "View live"
-                : "Open"}
+              View live
             </a>
           )}
           {project.repoUrl && (

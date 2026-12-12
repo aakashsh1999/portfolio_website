@@ -13,7 +13,9 @@ const ScrollProgress = () => {
       frame = 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      bar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      // scaleX on the compositor instead of a width change (no layout)
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -31,7 +33,7 @@ const ScrollProgress = () => {
 
   return (
     <div className="scroll-progress" aria-hidden="true">
-      <span ref={barRef} style={{ width: "0%" }} />
+      <span ref={barRef} style={{ transform: "scaleX(0)" }} />
     </div>
   );
 };

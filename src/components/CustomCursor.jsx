@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+/**
+ * Cursor follows with transform (compositor only, no layout) and the
+ * animation loop stops when the pointer is at rest. Writing left/top on
+ * every frame forced a layout each frame and made scrolling choppy.
+ */
 const CustomCursor = () => {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
@@ -29,6 +34,7 @@ const CustomCursor = () => {
     let ry = y;
     let hovering = false;
     let visible = false;
+    let frame = 0;
 
     const show = () => {
       if (visible) return;
@@ -37,13 +43,28 @@ const CustomCursor = () => {
       ring.classList.add("is-active");
     };
 
+    const loop = () => {
+      frame = 0;
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${
+        hovering ? 1.24 : 1
+      })`;
+      // Stop when the ring has caught up, so idle pages burn no frames.
+      if (Math.abs(x - rx) > 0.2 || Math.abs(y - ry) > 0.2) {
+        frame = requestAnimationFrame(loop);
+      }
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(loop);
+    };
+
     const onMove = (e) => {
       x = e.clientX;
       y = e.clientY;
       show();
-      // Position with left/top so it always tracks viewport (not a transformed parent)
-      dot.style.left = `${x}px`;
-      dot.style.top = `${y}px`;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      kick();
     };
 
     const onOver = (e) => {
@@ -54,22 +75,11 @@ const CustomCursor = () => {
       ring.classList.toggle("is-hover", hovering);
     };
 
-    let frame;
-    const loop = () => {
-      rx += (x - rx) * 0.18;
-      ry += (y - ry) * 0.18;
-      ring.style.left = `${rx}px`;
-      ring.style.top = `${ry}px`;
-      ring.style.setProperty("--cursor-scale", hovering ? "1.7" : "1");
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseover", onOver);
 
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onOver);
       document.documentElement.classList.remove("has-custom-cursor");

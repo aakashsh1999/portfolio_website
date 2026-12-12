@@ -12,7 +12,6 @@ import Process from "./views/Process";
 import Marquee from "./components/Marquee";
 import BigCTA from "./components/BigCTA";
 import Preloader from "./components/Preloader";
-import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
 import { SetupAnimation } from "./helium-animation/react";
@@ -28,10 +27,8 @@ function App() {
         {/* Content renders straight away; the preloader is only an overlay */}
         <CustomCursor />
         <ScrollProgress />
-        <div className="grain" aria-hidden="true" />
 
         <div className="site-content">
-          <SmoothScroll />
           <SetupAnimation />
           <Navbar />
           <Home />

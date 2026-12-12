@@ -69,7 +69,6 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: clip;
 }
 
 html.has-smooth-scroll {
@@ -133,19 +132,8 @@ textarea {
   }
 }
 
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  opacity: 0.035;
-  /* No blend mode: a blended fixed layer forces a full-page repaint on scroll */
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-[data-theme="light"] .grain {
-  opacity: 0.02;
-}
+/* The fixed noise layer is gone: a full-viewport fixed layer with an
+   feTurbulence background made Firefox repaint on every scroll frame. */
 
 .container {
   width: 100%;
@@ -271,9 +259,9 @@ textarea {
   pointer-events: none;
   border-radius: 50%;
   opacity: 0;
-  will-change: left, top, transform;
-  /* Center on hotspot; scale ring via CSS var */
-  transform: translate(-50%, -50%) scale(var(--cursor-scale, 1));
+  will-change: transform;
+  /* Moved with transform from JS; centered on the hotspot */
+  transform: translate(-50%, -50%);
 }
 
 .cursor-dot.is-active,
@@ -292,14 +280,11 @@ textarea {
   width: 42px;
   height: 42px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  transition: opacity 0.15s ease, background 0.2s ease, width 0.2s ease,
-    height 0.2s ease;
+  transition: opacity 0.15s ease, background 0.2s ease;
 }
 
 .cursor-ring.is-hover {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  width: 52px;
-  height: 52px;
 }
 
 .scroll-progress {
@@ -315,6 +300,8 @@ textarea {
 .scroll-progress span {
   display: block;
   height: 100%;
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--accent-strong), var(--accent));
   box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -325,10 +312,11 @@ textarea {
   inset: 0 0 auto;
   z-index: 50;
   height: var(--nav-h);
-  backdrop-filter: blur(10px);
-  background: var(--nav-bg);
+  /* Solid bar instead of backdrop-filter blur: Firefox re-blurs the page
+     behind the nav on every scroll frame when a blur is used. */
+  background: var(--nav-bg-solid);
   border-bottom: 1px solid transparent;
-  transition: background 200ms ease, border-color 200ms ease;
+  transition: border-color 200ms ease;
 }
 
 .nav.is-scrolled {
@@ -852,6 +840,17 @@ textarea {
 /* Sections */
 .section {
   padding: 6.5rem 0;
+}
+
+/* Skip painting tall offscreen sections until they are near the viewport.
+   Browsers that do not support it ignore the line. */
+.section--about,
+.section--experience,
+.section--contact,
+.section--brands,
+.section--stats {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
 }
 
 .section__header {
@@ -1561,7 +1560,6 @@ textarea {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   background: var(--pill-bg);
-  backdrop-filter: blur(12px);
   color: var(--text);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
