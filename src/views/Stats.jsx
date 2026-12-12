@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { heliumAttrs } from "../helium-animation/utils";
 
+/** Numbers taken from the folders: years, brands, client projects, launch pages. */
 const STATS = [
-  { label: "Years shipping products", value: 5, suffix: "+" },
-  { label: "Client projects at Cloudstok", value: 12, suffix: "" },
-  { label: "Load time improvement", value: 30, suffix: "%" },
-  { label: "Partner ROAS lift", value: 15, suffix: "%" },
+  { label: "Years shipping products", value: 6, suffix: "" },
+  { label: "Brands shipped for", value: 23, suffix: "" },
+  { label: "Client projects", value: 12, suffix: "" },
+  { label: "Launch and landing pages", value: 10, suffix: "+" },
 ];
 
-const useCountUp = (target, active, duration = 1400) => {
+const useCountUp = (target, active, duration = 1200) => {
   const [value, setValue] = useState(0);
 
   useEffect(() => {

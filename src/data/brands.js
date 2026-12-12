@@ -23,8 +23,6 @@ export const brands = [
   "Pocketalk",
   "Wanderlooms",
   "Sajavat",
-  "Gully Labs",
-  "Jaypore",
-  "Lumineve",
-  "FIKN",
 ];
+
+export const clientBrands = ["Gully Labs", "Jaypore", "Lumineve", "FIKN"];

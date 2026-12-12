@@ -1,89 +1,94 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { featuredProjects } from "../data/projects";
 import { heliumAttrs } from "../helium-animation/utils";
 
 /**
- * Sticky horizontal scroll gallery — pattern from award scroll portfolios
- * (vertical scroll drives horizontal track).
+ * Case studies: three large cards, each with the brand, what was built and
+ * a live link. Replaces the old pinned horizontal gallery, which meant a
+ * long scroll for six small images.
  */
+const CASES = [
+  {
+    id: "noise-airwave",
+    headline: "A launch page that carries a product story",
+    detail:
+      "Horizontal feature storytelling, media-rich sections and a sticky purchase bar for Noise Airwave Max 6. Built on the Helium Next.js storefront; shipped for launch day traffic.",
+    metric: "Launch page · gonoise.com",
+  },
+  {
+    id: "noise-master-buds-2",
+    headline: "Variant bento grid on a scroll-driven page",
+    detail:
+      "Master Buds 2 launch with a bento grid for colourways, scroll-driven media and conversion-focused sticky CTAs, built in Helium Builder.",
+    metric: "TWS launch · Helium Builder",
+  },
+  {
+    id: "lumineve",
+    headline: "A skincare brand site, built end to end",
+    detail:
+      "Night-care brand experience for Lumineve: science-led product pages, launch-ready storefront sections and conversion UI.",
+    metric: "Brand storefront · Shopify",
+  },
+];
+
 const Showcase = () => {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(max-width: 860px)").matches) return;
-
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const scrollable = section.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-      const progress = Math.min(
-        1,
-        Math.max(0, -rect.top / scrollable)
-      );
-      const maxX = track.scrollWidth - window.innerWidth + 80;
-      track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  const cases = CASES.map((item) => ({
+    ...item,
+    project: featuredProjects.find((p) => p.id === item.id),
+  })).filter((item) => item.project);
 
   return (
-    <section
-      id="showcase"
-      className="showcase"
-      ref={sectionRef}
-      aria-label="Project showcase"
-    >
-      <div className="showcase__sticky">
-        <div className="container showcase__intro">
+    <section id="showcase" className="section section--cases">
+      <div className="container">
+        <header className="section__header">
           <p className="eyebrow" {...heliumAttrs("fade")}>
-            Spotlight
+            Case studies
           </p>
-          <h2 {...heliumAttrs("blurScaleIn")}>Pinned brand stories</h2>
-        </div>
-        <div className="showcase__viewport">
-          <div className="showcase__track" ref={trackRef}>
-            {featuredProjects.map((project, i) => (
+          <h2 {...heliumAttrs("blurScaleIn")}>Three builds, start to finish</h2>
+          <p className="section__lead" {...heliumAttrs("bottomFadeIn")}>
+            The work behind the brand list: what the page needed to do, and what
+            I built for it.
+          </p>
+        </header>
+
+        <div className="case-grid">
+          {cases.map(({ project, headline, detail, metric }, index) => (
+            <article
+              key={project.id}
+              className={`case-card ${index === 0 ? "case-card--wide" : ""}`}
+              {...heliumAttrs("slideInUp", {
+                viewSettings: { once: true },
+                transitionSettings: { duration: 0.6, delay: index * 0.05 },
+              })}
+            >
               <a
-                key={project.id}
-                href={project.liveUrl}
+                className="case-card__media"
+                href={project.liveUrl || "#"}
                 target="_blank"
                 rel="noreferrer"
-                className="showcase__card"
               >
-                <div className="showcase__media">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="showcase__meta">
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.tech.join(" · ")}</p>
-                </div>
+                <img
+                  src={project.image}
+                  alt={`${project.title} work`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
-            ))}
-          </div>
+              <div className="case-card__body">
+                <p className="case-card__metric">{metric}</p>
+                <h3>{headline}</h3>
+                <p className="case-card__detail">{detail}</p>
+                <div className="case-card__foot">
+                  <span>{project.title}</span>
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                      View live ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

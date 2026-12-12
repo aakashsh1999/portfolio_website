@@ -8,9 +8,7 @@ import Contact from "./views/Contact";
 import Experience from "./views/Experience";
 import Showcase from "./views/Showcase";
 import Stats from "./views/Stats";
-import Process from "./views/Process";
 import Marquee from "./components/Marquee";
-import BigCTA from "./components/BigCTA";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
@@ -38,9 +36,7 @@ function App() {
           <Showcase />
           <Stats />
           <Experience />
-          <Process />
           <About />
-          <BigCTA />
           <Contact />
         </div>
 

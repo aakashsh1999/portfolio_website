@@ -105,6 +105,21 @@ const Home = () => {
             </span>
           </div>
 
+          <dl className="hero__facts" {...heliumAttrs("fade")}>
+            <div>
+              <dt>Experience</dt>
+              <dd>6 years</dd>
+            </div>
+            <div>
+              <dt>Brands</dt>
+              <dd>23 shipped</dd>
+            </div>
+            <div>
+              <dt>Now</dt>
+              <dd>Helium · 2024–</dd>
+            </div>
+          </dl>
+
           <div {...heliumAttrs("fade")}>
             <SocialLinks />
           </div>

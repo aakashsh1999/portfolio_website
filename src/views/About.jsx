@@ -33,6 +33,21 @@ const About = () => {
               TypeScript, GraphQL/APIs, and React Native when the product needs
               mobile.
             </p>
+
+            <ol className="about__principles">
+              <li>
+                <strong>Ship it</strong>
+                Build the feature, run it in production, watch the numbers after.
+              </li>
+              <li>
+                <strong>Measure it</strong>
+                Keep only claims I can prove from real traffic or real commits.
+              </li>
+              <li>
+                <strong>Own it</strong>
+                Take the work from schema and API to the screen and the release.
+              </li>
+            </ol>
           </div>
 
           <div className="about__skills" {...heliumAttrs("slideInRight")}>
