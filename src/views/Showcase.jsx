@@ -17,7 +17,9 @@ const Showcase = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(max-width: 860px)").matches) return;
 
-    const onScroll = () => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
       const rect = section.getBoundingClientRect();
       const scrollable = section.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
@@ -28,11 +30,15 @@ const Showcase = () => {
       const maxX = track.scrollWidth - window.innerWidth + 80;
       track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
     };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
 
-    onScroll();
+    paint();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -63,7 +69,12 @@ const Showcase = () => {
                 className="showcase__card"
               >
                 <div className="showcase__media">
-                  <img src={project.image} alt={project.title} loading="lazy" />
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div className="showcase__meta">
                   <span>{String(i + 1).padStart(2, "0")}</span>

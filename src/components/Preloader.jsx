@@ -12,7 +12,7 @@ const Preloader = ({ onDone }) => {
       finished = true;
       setCount(100);
       setLeaving(true);
-      setTimeout(() => onDone?.(), 700);
+      setTimeout(() => onDone?.(), 450);
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -22,16 +22,16 @@ const Preloader = ({ onDone }) => {
 
     let current = 0;
     const timer = setInterval(() => {
-      current += Math.floor(Math.random() * 10) + 6;
+      current += Math.floor(Math.random() * 14) + 12;
       if (current >= 100) {
         clearInterval(timer);
         finish();
       } else {
         setCount(current);
       }
-    }, 35);
+    }, 45);
 
-    const hard = setTimeout(finish, 2800);
+    const hard = setTimeout(finish, 1100);
 
     return () => {
       clearInterval(timer);

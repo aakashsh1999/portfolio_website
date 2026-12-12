@@ -27,28 +27,23 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without blocking first paint -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: "#0b1017",
-              steel: "#7eb6ff",
-              mist: "#e8eef7",
-            },
-            fontFamily: {
-              display: ["Syne", "sans-serif"],
-              body: ["Instrument Sans", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+    <style>
+      html[data-theme="dark"] { background: #070b12; }
+      html[data-theme="light"] { background: #f5f7fb; }
+    </style>
     <title>Akash Sharma — Portfolio</title>
   </head>
   <body>

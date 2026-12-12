@@ -1,13 +1,39 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { featuredProjects } from "../data/projects";
 import { heliumAttrs } from "../helium-animation/utils";
 
 const FeaturedWork = () => {
   const [active, setActive] = useState(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const previewRef = useRef(null);
+  const cursor = useRef({ x: 0, y: 0 });
+  const frame = useRef(0);
+
+  // Move the preview with a ref + one paint per frame instead of setState
+  // on every mousemove (that re-rendered the whole list).
+  useEffect(() => {
+    const node = previewRef.current;
+    if (!node) return undefined;
+
+    const paint = () => {
+      frame.current = 0;
+      node.style.transform = `translate(${cursor.current.x + 28}px, ${
+        cursor.current.y - 120
+      }px)`;
+    };
+
+    window.__featuredPreviewPaint = () => {
+      if (!frame.current) frame.current = requestAnimationFrame(paint);
+    };
+
+    return () => {
+      if (frame.current) cancelAnimationFrame(frame.current);
+      delete window.__featuredPreviewPaint;
+    };
+  }, []);
 
   const onMove = (e) => {
-    setCursor({ x: e.clientX, y: e.clientY });
+    cursor.current = { x: e.clientX, y: e.clientY };
+    if (window.__featuredPreviewPaint) window.__featuredPreviewPaint();
   };
 
   return (
@@ -24,13 +50,11 @@ const FeaturedWork = () => {
       </header>
 
       <div
+        ref={previewRef}
         className={`featured-preview ${active ? "is-visible" : ""}`}
-        style={{
-          transform: `translate(${cursor.x + 28}px, ${cursor.y - 120}px)`,
-        }}
         aria-hidden="true"
       >
-        {active && <img src={active.image} alt="" />}
+        {active && <img src={active.image} alt="" loading="lazy" decoding="async" />}
       </div>
 
       <ul className="featured-list">

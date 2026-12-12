@@ -1,68 +1,22 @@
+// Tech icons are served from /tech (local SVG copies) so the About section
+// no longer opens 5 extra third-party connections on page load.
 export const techStack = [
-  {
-    name: "React",
-    link: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
-  },
-  {
-    name: "Next.js",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  },
-  {
-    name: "TypeScript",
-    link: "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
-  },
-  {
-    name: "JavaScript",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  },
-  {
-    name: "React Native",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  },
-  {
-    name: "Expo",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
-  },
-  {
-    name: "Node.js",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  },
-  {
-    name: "Tailwind",
-    link: "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg",
-  },
-  {
-    name: "GraphQL",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
-  },
-  {
-    name: "Firebase",
-    link: "https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg",
-  },
-  {
-    name: "Redux",
-    link: "https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg",
-  },
-  {
-    name: "MongoDB",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-plain.svg",
-  },
-  {
-    name: "MySQL",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  },
-  {
-    name: "Git",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg",
-  },
-  {
-    name: "Three.js",
-    link: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg",
-  },
-  {
-    name: "Framer Motion",
-    link: "https://cdn.worldvectorlogo.com/logos/framer-motion.svg",
-  },
+  { name: "React", link: "/tech/react.svg" },
+  { name: "Next.js", link: "/tech/nextjs.svg" },
+  { name: "TypeScript", link: "/tech/typescript.svg" },
+  { name: "JavaScript", link: "/tech/javascript.svg" },
+  { name: "React Native", link: "/tech/react.svg" },
+  { name: "Expo", link: "/tech/expo.svg" },
+  { name: "Node.js", link: "/tech/nodejs.svg" },
+  { name: "Tailwind", link: "/tech/tailwind.svg" },
+  { name: "GraphQL", link: "/tech/graphql.svg" },
+  { name: "Firebase", link: "/tech/firebase.svg" },
+  { name: "Redux", link: "/tech/redux.svg" },
+  { name: "MongoDB", link: "/tech/mongodb.svg" },
+  { name: "MySQL", link: "/tech/mysql.svg" },
+  { name: "Git", link: "/tech/git.svg" },
+  { name: "Three.js", link: "/tech/threejs.svg" },
+  { name: "Framer Motion", link: "/tech/framermotion.svg" },
 ];
 
 export const contactLinks = [

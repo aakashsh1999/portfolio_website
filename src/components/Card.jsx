@@ -13,17 +13,26 @@ const Card = ({ project, large = false }) => {
       return undefined;
     }
 
-    const onScroll = () => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
       const rect = media.getBoundingClientRect();
       const view = window.innerHeight;
       if (rect.bottom < 0 || rect.top > view) return;
       const p = (rect.top + rect.height / 2 - view / 2) / view;
       img.style.transform = `scale(1.12) translateY(${p * -18}px)`;
     };
+    const onScroll = () => {
+      // Coalesce scroll events into one paint per frame
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
 
-    onScroll();
+    paint();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   if (!project) return null;
@@ -42,6 +51,7 @@ const Card = ({ project, large = false }) => {
           src={project.image}
           alt={project.title}
           loading="lazy"
+          decoding="async"
         />
         <div className="project-card__shade" />
         <span className="project-card__badge">

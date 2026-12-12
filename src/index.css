@@ -138,15 +138,13 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 80;
-  opacity: 0.04;
-  mix-blend-mode: soft-light;
+  opacity: 0.035;
+  /* No blend mode: a blended fixed layer forces a full-page repaint on scroll */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Overlay blend washes light theme to a milky white veil */
 [data-theme="light"] .grain {
-  opacity: 0.025;
-  mix-blend-mode: multiply;
+  opacity: 0.02;
 }
 
 .container {
@@ -327,7 +325,7 @@ textarea {
   inset: 0 0 auto;
   z-index: 50;
   height: var(--nav-h);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
   background: var(--nav-bg);
   border-bottom: 1px solid transparent;
   transition: background 200ms ease, border-color 200ms ease;
@@ -543,35 +541,42 @@ textarea {
   pointer-events: none;
 }
 
+/* Soft radial gradients instead of filter: blur() — same look, no GPU blur cost */
 .hero__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(50px);
   pointer-events: none;
   opacity: 0.45;
   animation: floatOrb 10s ease-in-out infinite;
 }
 
 .hero__orb--one {
-  width: 260px;
-  height: 260px;
-  top: 18%;
-  right: 12%;
-  background: var(--shell-glow-a);
+  width: 420px;
+  height: 420px;
+  top: 2%;
+  right: 2%;
+  background: radial-gradient(
+    circle,
+    var(--shell-glow-a) 0%,
+    transparent 62%
+  );
 }
 
 .hero__orb--two {
-  width: 220px;
-  height: 220px;
-  bottom: 12%;
-  left: 8%;
-  background: var(--shell-glow-b);
+  width: 360px;
+  height: 360px;
+  bottom: 2%;
+  left: 1%;
+  background: radial-gradient(
+    circle,
+    var(--shell-glow-b) 0%,
+    transparent 62%
+  );
   animation-delay: -4s;
 }
 
 [data-theme="light"] .hero__orb {
-  opacity: 0.22;
-  filter: blur(60px);
+  opacity: 0.4;
 }
 
 @keyframes floatOrb {
@@ -1463,8 +1468,8 @@ textarea {
 }
 
 .split-text__unit {
+  /* No will-change: one layer per letter was a big paint cost */
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 /* Greeting cycle */

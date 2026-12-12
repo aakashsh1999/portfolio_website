@@ -40,7 +40,14 @@ const About = () => {
             <ul className="skill-list">
               {techStack.map((el) => (
                 <li key={el.name}>
-                  <img src={el.link} alt="" width={28} height={28} />
+                  <img
+                    src={el.link}
+                    alt=""
+                    width={28}
+                    height={28}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span>{el.name}</span>
                 </li>
               ))}

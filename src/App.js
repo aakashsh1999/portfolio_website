@@ -24,30 +24,28 @@ function App() {
   return (
     <ThemeProvider>
       <div className={`app-shell ${ready ? "is-ready" : ""}`}>
-        {!ready && <Preloader onDone={onPreloaderDone} />}
-        {ready && (
-          <>
-            <CustomCursor />
-            <ScrollProgress />
-            <div className="grain" aria-hidden="true" />
+        {/* Content renders straight away; the preloader is only an overlay */}
+        <CustomCursor />
+        <ScrollProgress />
+        <div className="grain" aria-hidden="true" />
 
-            <div className="site-content">
-              <SmoothScroll />
-              <SetupAnimation />
-              <Navbar />
-              <Home />
-              <Marquee />
-              <Projects />
-              <Showcase />
-              <Stats />
-              <Experience />
-              <Process />
-              <About />
-              <BigCTA />
-              <Contact />
-            </div>
-          </>
-        )}
+        <div className="site-content">
+          <SmoothScroll />
+          <SetupAnimation />
+          <Navbar />
+          <Home />
+          <Marquee />
+          <Projects />
+          <Showcase />
+          <Stats />
+          <Experience />
+          <Process />
+          <About />
+          <BigCTA />
+          <Contact />
+        </div>
+
+        {!ready && <Preloader onDone={onPreloaderDone} />}
       </div>
     </ThemeProvider>
   );
