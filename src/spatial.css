@@ -18,7 +18,7 @@
   --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --plane: #ffffff;
   --plane-line: rgba(16, 18, 23, 0.08);
-  --floor-line: rgba(47, 91, 255, 0.28);
+  --floor-line: rgba(15, 122, 85, 0.26);
 }
 
 [data-theme="dark"] {
@@ -28,7 +28,7 @@
   --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --plane: var(--bg-elevated);
   --plane-line: rgba(255, 255, 255, 0.1);
-  --floor-line: rgba(126, 162, 255, 0.3);
+  --floor-line: rgba(88, 211, 164, 0.3);
 }
 
 /* ---------- Room: soft light pools on the back wall ---------- */
@@ -379,7 +379,7 @@
 }
 
 .hero__brand-line--accent .split-text__unit {
-  text-shadow: 0 16px 40px rgba(47, 91, 255, 0.22);
+  text-shadow: 0 16px 40px rgba(15, 122, 85, 0.22);
 }
 
 .hero__headline {
@@ -402,7 +402,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 35%,
-    rgba(205, 245, 100, 0.5),
+    rgba(205, 245, 100, 0.32),
     transparent 68%
   );
   pointer-events: none;
@@ -417,12 +417,12 @@
 .btn--primary {
   background-image: linear-gradient(
     135deg,
-    #4f78ff 0%,
+    #1a8f65 0%,
     var(--accent) 48%,
     var(--accent-strong) 100%
   );
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 24px rgba(47, 91, 255, 0.28);
+    0 10px 24px rgba(15, 122, 85, 0.28);
 }
 
 .btn--ghost {
