@@ -311,6 +311,240 @@
   box-shadow: 0 12px 26px -12px rgba(205, 245, 100, 0.8);
 }
 
+/* =========================================================
+   Editorial polish — type, headers, tint and detail.
+   ========================================================= */
+
+/* ---------- Section headers: title left, lead right ---------- */
+.section__header {
+  max-width: none;
+  display: grid;
+  gap: 0.85rem 2.75rem;
+  margin-bottom: 3rem;
+}
+
+.section__header .eyebrow {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0;
+}
+
+.section__header .eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.section__header .section__lead {
+  max-width: 48ch;
+}
+
+@media (min-width: 900px) {
+  .section__header {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: end;
+    column-gap: 3.5rem;
+  }
+
+  .section__header .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .section__header .section__lead {
+    margin: 0 0 0.45rem;
+    justify-self: end;
+    text-align: left;
+  }
+
+  .section__header--spaced {
+    margin-top: 6.5rem;
+  }
+}
+
+/* ---------- Hero type: tighter, more confident ---------- */
+.hero__brand {
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+/* The reveal mask must not cut the glyphs: give it a little room. */
+.hero__brand-line {
+  padding: 0.04em 0.1em 0.12em 0;
+  overflow: hidden;
+}
+
+.hero__brand-line--accent .split-text__unit {
+  text-shadow: 0 16px 40px rgba(47, 91, 255, 0.22);
+}
+
+.hero__headline {
+  max-width: 30ch;
+  letter-spacing: -0.015em;
+}
+
+.hero__facts dd {
+  font-size: 1.12rem;
+}
+
+/* Panel: a lime light leak in the corner, like a lit surface */
+.hero__panel::before {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(205, 245, 100, 0.5),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.hero__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Buttons: lit, not flat ---------- */
+.btn--primary {
+  background-image: linear-gradient(
+    135deg,
+    #4f78ff 0%,
+    var(--accent) 48%,
+    var(--accent-strong) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px rgba(47, 91, 255, 0.28);
+}
+
+.btn--ghost {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--lift-1);
+}
+
+/* ---------- Slabs: tint, corner number, hover depth ---------- */
+.section--experience {
+  background: var(--plane);
+}
+
+.section--projects::after,
+.section--brands::after,
+.section--cases::after,
+.section--stats::after,
+.section--experience::after,
+.section--about::after,
+.section--contact::after {
+  position: absolute;
+  top: 1.4rem;
+  right: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.section--projects::after {
+  content: "01";
+}
+
+.section--brands::after {
+  content: "02";
+}
+
+.section--cases::after {
+  content: "03";
+}
+
+.section--stats::after {
+  content: "04";
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.section--experience::after {
+  content: "05";
+}
+
+.section--about::after {
+  content: "06";
+}
+
+.section--contact::after {
+  content: "07";
+  color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Case cards: hairline ring that lights up ---------- */
+.case-card {
+  position: relative;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease, border-color 220ms ease;
+}
+
+.case-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--plane-line));
+  box-shadow: var(--lift-3);
+}
+
+.case-card__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: gap 200ms ease;
+}
+
+.case-card:hover .case-card__foot a {
+  gap: 0.55rem;
+}
+
+/* ---------- Nav: live dot on the availability pill ---------- */
+.nav__availability i {
+  box-shadow: 0 0 0 0 rgba(23, 163, 74, 0.5);
+  animation: availPulse 2.6s ease-out infinite;
+}
+
+@keyframes availPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(23, 163, 74, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(23, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(23, 163, 74, 0);
+  }
+}
+
+/* ---------- Focus + selection ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.section--contact a:focus-visible,
+.section--contact button:focus-visible {
+  outline-color: var(--accent-3);
+}
+
+::selection {
+  background: var(--accent-3);
+  color: #101217;
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 1240px) {
   .section--projects,
@@ -371,6 +605,28 @@
   .section--contact .contact__form {
     padding: 1.1rem;
     border-radius: 18px;
+  }
+
+  .section__header {
+    margin-bottom: 2rem;
+  }
+
+  .section--projects::after,
+  .section--brands::after,
+  .section--cases::after,
+  .section--stats::after,
+  .section--experience::after,
+  .section--about::after,
+  .section--contact::after {
+    top: 0.9rem;
+    right: 1.1rem;
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__availability i {
+    animation: none;
   }
 }
 

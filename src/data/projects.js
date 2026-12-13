@@ -153,7 +153,7 @@ export const projects = [
     liveUrl:
       "https://ai.studio/apps/drive/1AsBORk1KS90zEQedXVbtwa4DVhkGM14S",
     repoUrl: "https://github.com/aakashsh1999/voxel-smach",
-    image: "/projects/voxel-smash.png",
+    image: "/projects/voxel-smash.webp",
     category: "experiment",
     featured: false,
   },
