@@ -724,3 +724,110 @@ textarea:focus-visible {
 .marquee__track > .marquee__item:nth-child(3n + 3) .marquee__dot {
   background: #d9521f;
 }
+
+/* =========================================================
+   First fold in colour — four soft light pools, two glow
+   orbs, coloured facts and tinted chips. No blur, so the
+   first screen stays cheap to paint.
+   ========================================================= */
+
+.hero {
+  background:
+    radial-gradient(820px 580px at 0% -8%, rgba(15, 122, 85, 0.28), transparent 62%),
+    radial-gradient(720px 520px at 62% -14%, rgba(107, 51, 201, 0.2), transparent 64%),
+    radial-gradient(560px 420px at 104% 4%, rgba(255, 166, 61, 0.24), transparent 66%),
+    radial-gradient(720px 560px at 104% 62%, rgba(255, 106, 61, 0.18), transparent 66%),
+    radial-gradient(900px 660px at 12% 116%, rgba(205, 245, 100, 0.36), transparent 64%),
+    var(--bg);
+}
+
+.hero__orb {
+  display: block;
+  opacity: 1;
+}
+
+.hero__orb--one {
+  background: radial-gradient(circle, rgba(107, 51, 201, 0.18), transparent 62%);
+}
+
+.hero__orb--two {
+  background: radial-gradient(circle, rgba(255, 106, 61, 0.16), transparent 62%);
+}
+
+/* Facts: one colour per fact */
+.hero__facts dd {
+  transition: color 200ms ease;
+}
+
+.hero__facts div:nth-child(1) dd {
+  color: #0f7a55;
+}
+
+.hero__facts div:nth-child(2) dd {
+  color: #6b33c9;
+}
+
+.hero__facts div:nth-child(3) dd {
+  color: #a8560a;
+}
+
+/* Chips: violet and orange, not green */
+.hero__chip--a {
+  border-color: rgba(107, 51, 201, 0.35);
+  background: rgba(107, 51, 201, 0.08);
+}
+
+.hero__chip--a::before {
+  background: #6b33c9;
+}
+
+.hero__chip--b {
+  border-color: rgba(217, 82, 31, 0.35);
+  background: rgba(255, 106, 61, 0.1);
+}
+
+/* Card: coloured light in the corners only, so the text stays crisp */
+.hero__panel {
+  background-image:
+    radial-gradient(280px 260px at -12% 108%, rgba(167, 139, 250, 0.5), transparent 64%),
+    radial-gradient(240px 220px at 112% -6%, rgba(255, 166, 61, 0.3), transparent 66%),
+    linear-gradient(150deg, #12805a 0%, #0a5f42 100%);
+}
+
+/* Dark mode: same colours, lighter */
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(820px 580px at 0% -8%, rgba(88, 211, 164, 0.22), transparent 62%),
+    radial-gradient(720px 520px at 62% -14%, rgba(183, 148, 246, 0.2), transparent 64%),
+    radial-gradient(560px 420px at 104% 4%, rgba(255, 166, 61, 0.16), transparent 66%),
+    radial-gradient(720px 560px at 104% 62%, rgba(255, 138, 99, 0.14), transparent 66%),
+    radial-gradient(900px 660px at 12% 116%, rgba(205, 245, 100, 0.12), transparent 64%),
+    var(--bg);
+}
+
+[data-theme="dark"] .hero__orb--one {
+  background: radial-gradient(circle, rgba(183, 148, 246, 0.16), transparent 62%);
+}
+
+[data-theme="dark"] .hero__orb--two {
+  background: radial-gradient(circle, rgba(255, 138, 99, 0.14), transparent 62%);
+}
+
+[data-theme="dark"] .hero__facts div:nth-child(1) dd {
+  color: #58d3a4;
+}
+
+[data-theme="dark"] .hero__facts div:nth-child(2) dd {
+  color: #b794f6;
+}
+
+[data-theme="dark"] .hero__facts div:nth-child(3) dd {
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .hero__panel {
+  background-image:
+    radial-gradient(260px 240px at -12% 108%, rgba(183, 148, 246, 0.34), transparent 64%),
+    radial-gradient(220px 200px at 112% -6%, rgba(255, 166, 61, 0.18), transparent 66%),
+    linear-gradient(150deg, #0f6b4b 0%, #06301f 100%);
+}
