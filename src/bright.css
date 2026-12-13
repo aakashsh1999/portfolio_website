@@ -732,7 +732,7 @@ body {
 
 .contact__form input::placeholder,
 .contact__form textarea::placeholder {
-  color: rgba(247, 247, 244, 0.4);
+  color: rgba(247, 247, 244, 0.62);
 }
 
 .contact__form input:focus,
