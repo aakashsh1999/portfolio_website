@@ -639,3 +639,88 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* =========================================================
+   Multi-colour theme — every slab owns one accent colour.
+   Light mode also tints each slab with its own wash.
+   ========================================================= */
+
+[data-theme="light"] .section--brands {
+  --accent: #a35b0a;
+  --accent-strong: #7c4407;
+  --accent-wash: rgba(163, 91, 10, 0.08);
+  --hover-wash: rgba(163, 91, 10, 0.07);
+  background: #fdf6ea;
+}
+
+[data-theme="light"] .section--cases {
+  --accent: #6b33c9;
+  --accent-strong: #52259e;
+  --accent-wash: rgba(107, 51, 201, 0.08);
+  --hover-wash: rgba(107, 51, 201, 0.07);
+  background: #f6f2fe;
+}
+
+[data-theme="light"] .section--experience {
+  --accent: #0f7490;
+  --accent-strong: #0b5a70;
+  --accent-wash: rgba(15, 116, 144, 0.08);
+  --hover-wash: rgba(15, 116, 144, 0.07);
+  background: #eff9fb;
+}
+
+[data-theme="light"] .section--about {
+  --accent: #b8441a;
+  --accent-strong: #93330f;
+  --accent-wash: rgba(184, 68, 26, 0.08);
+  --hover-wash: rgba(184, 68, 26, 0.07);
+  background: #fdf2ec;
+}
+
+/* Stats keep white text on a deep plum band */
+.section--stats {
+  background: linear-gradient(150deg, #6634c9 0%, #40208a 100%);
+}
+
+/* Dark mode: the same colours, lightened for a dark surface */
+[data-theme="dark"] .section--brands {
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --accent-wash: rgba(251, 191, 36, 0.1);
+}
+
+[data-theme="dark"] .section--cases {
+  --accent: #b794f6;
+  --accent-strong: #9a76e8;
+  --accent-wash: rgba(183, 148, 246, 0.1);
+}
+
+[data-theme="dark"] .section--experience {
+  --accent: #5eead4;
+  --accent-strong: #3dd0ba;
+  --accent-wash: rgba(94, 234, 212, 0.1);
+}
+
+[data-theme="dark"] .section--about {
+  --accent: #ff9c7a;
+  --accent-strong: #f4805c;
+  --accent-wash: rgba(255, 156, 122, 0.1);
+}
+
+/* Hero calls out two colours on its small chips */
+.hero__chip--a::before {
+  background: #86b81f;
+}
+
+.hero__chip--b::before {
+  background: var(--accent-2);
+}
+
+/* The lime band gets a few coloured dots */
+.marquee__track > .marquee__item:nth-child(3n + 2) .marquee__dot {
+  background: #6b33c9;
+}
+
+.marquee__track > .marquee__item:nth-child(3n + 3) .marquee__dot {
+  background: #d9521f;
+}
