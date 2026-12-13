@@ -56,6 +56,7 @@ const Showcase = () => {
             <article
               key={project.id}
               className={`case-card ${index === 0 ? "case-card--wide" : ""}`}
+              data-tilt
               {...heliumAttrs("slideInUp", {
                 viewSettings: { once: true },
                 transitionSettings: { duration: 0.6, delay: index * 0.05 },

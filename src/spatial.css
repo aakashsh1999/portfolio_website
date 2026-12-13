@@ -1,0 +1,385 @@
+/* =========================================================
+   Spatial layer — depth, light and floating planes.
+   Loaded last. Everything here is transform/opacity based so
+   scroll stays smooth (no blur, no fixed backgrounds).
+   ========================================================= */
+
+:root,
+[data-theme="light"] {
+  --lift-1: 0 1px 1px rgba(16, 18, 23, 0.04),
+    0 4px 10px -4px rgba(16, 18, 23, 0.1),
+    0 16px 32px -20px rgba(16, 18, 23, 0.18);
+  --lift-2: 0 2px 4px rgba(16, 18, 23, 0.05),
+    0 10px 22px -8px rgba(16, 18, 23, 0.14),
+    0 34px 60px -34px rgba(16, 18, 23, 0.26);
+  --lift-3: 0 4px 8px -2px rgba(16, 18, 23, 0.06),
+    0 20px 40px -14px rgba(16, 18, 23, 0.2),
+    0 64px 100px -54px rgba(16, 18, 23, 0.32);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --plane: #ffffff;
+  --plane-line: rgba(16, 18, 23, 0.08);
+  --floor-line: rgba(47, 91, 255, 0.28);
+}
+
+[data-theme="dark"] {
+  --lift-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+  --lift-2: 0 4px 10px rgba(0, 0, 0, 0.4), 0 22px 44px -18px rgba(0, 0, 0, 0.7);
+  --lift-3: 0 8px 18px rgba(0, 0, 0, 0.45), 0 44px 80px -34px rgba(0, 0, 0, 0.8);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --plane: var(--bg-elevated);
+  --plane-line: rgba(255, 255, 255, 0.1);
+  --floor-line: rgba(126, 162, 255, 0.3);
+}
+
+/* ---------- Room: soft light pools on the back wall ---------- */
+.app-shell {
+  background:
+    radial-gradient(900px 600px at 12% -6%, var(--shell-glow-a), transparent 60%),
+    radial-gradient(760px 520px at 96% 8%, var(--shell-glow-b), transparent 62%),
+    radial-gradient(1100px 700px at 50% 104%, var(--accent-wash), transparent 66%),
+    var(--bg);
+}
+
+/* ---------- Floating nav plane ---------- */
+.nav {
+  inset: 10px 10px auto;
+  height: 58px;
+  border-radius: 18px;
+  border: 1px solid var(--plane-line);
+  background: var(--nav-bg-solid);
+  box-shadow: var(--lift-2), var(--edge-light);
+}
+
+.nav.is-scrolled {
+  border-color: var(--plane-line);
+  box-shadow: var(--lift-3), var(--edge-light);
+}
+
+.nav__drawer {
+  top: calc(10px + 58px + 10px);
+  border-radius: 18px;
+  box-shadow: var(--lift-3);
+}
+
+/* Hero must clear the floating bar */
+.hero {
+  padding-top: calc(58px + 4.5rem);
+  padding-bottom: 6rem;
+}
+
+/* ---------- Hero: perspective floor + pointer light ---------- */
+.hero__grid {
+  display: block;
+  inset: auto 0 10% 0;
+  height: 70%;
+  opacity: 1;
+  background-image:
+    linear-gradient(to top, transparent 50%, var(--bg) 88%),
+    linear-gradient(var(--floor-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--floor-line) 1.6px, transparent 1.6px);
+  background-size: auto, 64px 64px, 64px 64px;
+  transform: perspective(520px) rotateX(66deg);
+  transform-origin: bottom center;
+}
+
+.hero__spot-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+    transparent 68%
+  );
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+/* Headline gets a light edge so it sits above the floor */
+.hero__brand {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 40px rgba(16, 18, 23, 0.08);
+}
+
+[data-theme="dark"] .hero__brand {
+  text-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Hero visual: stacked planes + floating chips ---------- */
+.hero__visual {
+  position: relative;
+  perspective: 1400px;
+}
+
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 22px -12px -16px 26px;
+  border-radius: 30px;
+  background: var(--accent-3);
+  opacity: 0.55;
+  box-shadow: var(--lift-2);
+  z-index: 0;
+}
+
+.hero__panel {
+  position: relative;
+  z-index: 1;
+  transform: rotateX(4deg) rotateY(-6deg);
+  box-shadow: var(--lift-3);
+}
+
+.hero__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.hero__chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--plane-line);
+  background: var(--plane);
+  box-shadow: var(--lift-2), var(--edge-light);
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hero__chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero__chip--a {
+  top: -24px;
+  left: -34px;
+  transform: translateZ(60px) rotate(-2deg);
+}
+
+.hero__chip--b {
+  bottom: -24px;
+  right: 6px;
+  transform: translateZ(80px) rotate(2deg);
+}
+
+/* ---------- Tilt behaviour (set by src/spatial.js) ---------- */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms ease, border-color 220ms ease;
+}
+
+[data-tilt].is-tilting {
+  transition: box-shadow 420ms ease, border-color 220ms ease;
+}
+
+/* ---------- Sections become floating slabs ---------- */
+.section--projects,
+.section--brands,
+.section--cases,
+.section--stats,
+.section--experience,
+.section--about,
+.section--contact {
+  position: relative;
+  width: auto;
+  max-width: 1216px;
+  margin: 20px auto;
+  border-radius: 34px;
+  border: 1px solid var(--plane-line);
+  box-shadow: var(--lift-2), var(--edge-light);
+  overflow: hidden;
+}
+
+.section--contact {
+  margin-bottom: 20px;
+}
+
+/* ---------- Cards as raised planes ---------- */
+.project-card,
+.case-card,
+.contact__aside,
+.about__principles li,
+.skill-list li,
+.contact__form input,
+.contact__form textarea {
+  box-shadow: var(--lift-1);
+}
+
+.project-card:hover,
+.case-card:hover {
+  box-shadow: var(--lift-3);
+}
+
+.case-card {
+  border-color: var(--plane-line);
+}
+
+.case-card__media img,
+.project-row__thumb img {
+  transform: translateZ(0);
+}
+
+.project-row__thumb {
+  box-shadow: var(--lift-1);
+}
+
+.project-row:hover .project-row__thumb {
+  box-shadow: var(--lift-2);
+}
+
+/* Project rows lift off the page on hover */
+.project-row__link {
+  border-radius: 16px;
+  transition: background 200ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding-left 220ms ease, box-shadow 260ms ease;
+}
+
+.project-row:hover .project-row__link {
+  transform: translateY(-2px);
+  box-shadow: var(--lift-1);
+}
+
+/* ---------- Stats on the cobalt slab ---------- */
+.stats__item {
+  box-shadow: var(--lift-2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Brands: floating tiles instead of flat rows ---------- */
+.brand-list {
+  row-gap: 0.55rem;
+}
+
+.brand-item {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--plane-line);
+  border-radius: 14px;
+  background: var(--plane);
+  box-shadow: var(--lift-1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease, border-color 180ms ease, color 160ms ease;
+}
+
+.brand-item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--plane-line));
+  box-shadow: var(--lift-2);
+}
+
+.brand-item img {
+  box-shadow: 0 1px 2px rgba(16, 18, 23, 0.08);
+}
+
+.brand-item img.brand-item__mark {
+  box-shadow: none;
+}
+
+/* ---------- Contact: ink slab with a raised form card ---------- */
+.section--contact .contact__form {
+  padding: 1.5rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: var(--lift-2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.section--contact .btn--primary {
+  box-shadow: 0 12px 26px -12px rgba(205, 245, 100, 0.8);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1240px) {
+  .section--projects,
+  .section--brands,
+  .section--cases,
+  .section--stats,
+  .section--experience,
+  .section--about,
+  .section--contact {
+    max-width: none;
+    margin-inline: 12px;
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__visual::before {
+    inset: 14px -6px -10px 16px;
+    border-radius: 22px;
+  }
+
+  .hero__chip {
+    display: none;
+  }
+
+  .hero__grid {
+    background-size: 52px 52px;
+    height: 52%;
+  }
+
+  .nav {
+    inset: 8px 8px auto;
+    height: 56px;
+    border-radius: 16px;
+  }
+
+  .hero {
+    padding-top: calc(56px + 2.25rem);
+  }
+
+  .nav__drawer {
+    top: calc(8px + 56px + 8px);
+    left: 8px;
+    right: 8px;
+  }
+
+  .section--projects,
+  .section--brands,
+  .section--cases,
+  .section--stats,
+  .section--experience,
+  .section--about,
+  .section--contact {
+    margin-inline: 8px;
+    border-radius: 22px;
+  }
+
+  .section--contact .contact__form {
+    padding: 1.1rem;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__panel {
+    transform: none;
+  }
+
+  [data-tilt] {
+    transition: none;
+  }
+}

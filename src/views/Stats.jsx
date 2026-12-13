@@ -38,7 +38,7 @@ const useCountUp = (target, active, duration = 1200) => {
 const StatItem = ({ item, active }) => {
   const value = useCountUp(item.value, active);
   return (
-    <li className="stats__item">
+    <li className="stats__item" data-tilt>
       <strong>
         {value}
         {item.suffix}

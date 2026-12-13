@@ -78,7 +78,11 @@ const Contact = () => {
             </button>
           </form>
 
-          <aside className="contact__aside" {...heliumAttrs("slideInRight")}>
+          <aside
+            className="contact__aside"
+            data-tilt
+            {...heliumAttrs("slideInRight")}
+          >
             <div>
               <h3>Email</h3>
               <a href="mailto:aakash.sh858791@gmail.com">

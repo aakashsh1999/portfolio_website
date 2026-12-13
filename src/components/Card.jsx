@@ -7,6 +7,7 @@ const Card = ({ project, large = false }) => {
   return (
     <article
       className={`project-card group ${large ? "project-card--large" : ""}`}
+      data-tilt
       {...heliumAttrs("slideInUp", {
         viewSettings: { once: true },
         transitionSettings: { duration: 0.7 },

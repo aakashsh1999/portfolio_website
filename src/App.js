@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./views/Home";
 import About from "./views/About";
@@ -14,10 +14,13 @@ import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
 import { SetupAnimation } from "./helium-animation/react";
 import { ThemeProvider } from "./themeProvider";
+import { initSpatialScene } from "./spatial";
 
 function App() {
   const [ready, setReady] = useState(false);
   const onPreloaderDone = useCallback(() => setReady(true), []);
+
+  useEffect(() => initSpatialScene(), []);
 
   return (
     <ThemeProvider>

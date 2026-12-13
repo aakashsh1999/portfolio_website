@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Link } from "react-scroll";
 import { RESUME_URL } from "../constants";
 import { heliumAttrs } from "../helium-animation/utils";
@@ -9,41 +9,16 @@ import StatusPill from "../components/StatusPill";
 import SocialLinks from "../components/SocialLinks";
 
 const Home = () => {
-  const panelRef = useRef(null);
   const ctaPrimary = useMagnetic(0.28);
   const ctaGhost = useMagnetic(0.28);
-
-  useEffect(() => {
-    const panel = panelRef.current;
-    if (!panel) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const onMove = (e) => {
-      const rect = panel.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      panel.style.transform = `perspective(1000px) rotateY(${px * 8}deg) rotateX(${
-        -py * 8
-      }deg) translateZ(0)`;
-    };
-    const onLeave = () => {
-      panel.style.transform =
-        "perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0)";
-    };
-
-    panel.addEventListener("mousemove", onMove);
-    panel.addEventListener("mouseleave", onLeave);
-    return () => {
-      panel.removeEventListener("mousemove", onMove);
-      panel.removeEventListener("mouseleave", onLeave);
-    };
-  }, []);
 
   return (
     <section id="home" className="hero">
       <StatusPill />
       <div className="hero__atmosphere" aria-hidden="true" />
+      <div className="hero__spot-layer" aria-hidden="true">
+        <span className="hero__spot" />
+      </div>
       <div className="hero__grid" aria-hidden="true" />
       <div className="hero__orb hero__orb--one" aria-hidden="true" />
       <div className="hero__orb hero__orb--two" aria-hidden="true" />
@@ -127,12 +102,12 @@ const Home = () => {
 
         <div
           className="hero__visual"
-          {...heliumAttrs("revealRightToLeft", {
+          {...heliumAttrs("slideInUp", {
             viewSettings: { once: true },
-            transitionSettings: { duration: 1.1 },
+            transitionSettings: { duration: 1 },
           })}
         >
-          <div className="hero__panel" ref={panelRef}>
+          <div className="hero__panel" data-tilt>
             <span className="hero__panel-label">Currently</span>
             <strong>Helium</strong>
             <p>
@@ -146,6 +121,8 @@ const Home = () => {
             </ul>
             <div className="hero__panel-glow" aria-hidden="true" />
           </div>
+          <span className="hero__chip hero__chip--a">6 years shipping</span>
+          <span className="hero__chip hero__chip--b">23 brands</span>
         </div>
       </div>
 
