@@ -7,6 +7,7 @@ import GreetingCycle from "../components/GreetingCycle";
 import SplitText from "../components/SplitText";
 import StatusPill from "../components/StatusPill";
 import SocialLinks from "../components/SocialLinks";
+import BorderBeam from "../components/BorderBeam";
 
 const Home = () => {
   const ctaPrimary = useMagnetic(0.28);
@@ -65,6 +66,14 @@ const Home = () => {
                 offset={-72}
                 className="btn btn--primary"
               >
+                <BorderBeam
+                  colorFrom="#e9ffd0"
+                  colorTo="#cdf564"
+                  duration={4.5}
+                  thickness={2}
+                  arc={120}
+                  radius={999}
+                />
                 View projects
               </Link>
             </span>
@@ -108,6 +117,14 @@ const Home = () => {
           })}
         >
           <div className="hero__panel" data-tilt>
+            <BorderBeam
+              colorFrom="#cdf564"
+              colorTo="#b794f6"
+              duration={7}
+              thickness={2.5}
+              arc={160}
+              radius={26}
+            />
             <span className="hero__panel-label">Currently</span>
             <strong>Helium</strong>
             <p>

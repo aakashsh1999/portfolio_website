@@ -1,0 +1,83 @@
+/* =========================================================
+   Border beam — a light that rides the border.
+   Idea from libraries.dev/border-beam, rebuilt by hand so it
+   works on React 17 with no package and no JavaScript.
+
+   Cost: one masked ring plus one rotating gradient. The
+   rotation is a transform, so the compositor moves it and the
+   main thread stays free during scroll.
+   ========================================================= */
+
+.beam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--beam-thickness, 2px);
+  border-radius: var(--beam-radius, inherit);
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.beam::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320%;
+  height: 320%;
+  /* Square, big enough to cover the ring at any angle */
+  width: 170cqmax;
+  height: 170cqmax;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--beam-from, #cdf564) calc(var(--beam-arc, 140deg) * 0.5),
+    var(--beam-to, #b794f6) var(--beam-arc, 140deg),
+    transparent calc(var(--beam-arc, 140deg) + 60deg),
+    transparent 360deg
+  );
+  animation: beam-spin var(--beam-duration, 6s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The host needs a box to hang the ring on */
+.btn {
+  position: relative;
+}
+
+/* The hero card sets its own stacking, so the ring is placed again */
+.hero__panel > .beam {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  border-radius: 27px;
+}
+
+/* No container units? A plain square still covers most cards. */
+@supports not (width: 1cqmax) {
+  .beam::before {
+    width: 320%;
+    height: 320%;
+    border-radius: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam::before {
+    animation: none;
+    transform: rotate(200deg);
+  }
+}
