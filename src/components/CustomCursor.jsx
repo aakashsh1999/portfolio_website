@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Cursor: a lit dot on the pointer, a colour ring that follows, and a soft
- * halo that trails behind.
+ * Cursor: a liquid drop.
+ *
+ * Three soft drops follow the pointer, each slower than the one in front.
+ * They overlap into one liquid shape, and the lead drop stretches along the
+ * direction of travel, so the drop feels like it has weight.
  *
  * Everything moves with transform (compositor only, no layout) and the
- * animation loop stops when the pointer is at rest. Writing left/top on
- * every frame forced a layout each frame and made scrolling choppy.
+ * animation loop stops when the pointer is at rest.
  */
 const CustomCursor = () => {
   const dotRef = useRef(null);
-  const ringRef = useRef(null);
-  const haloRef = useRef(null);
+  const leadRef = useRef(null);
+  const midRef = useRef(null);
+  const tailRef = useRef(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -23,9 +26,10 @@ const CustomCursor = () => {
     if (!mounted) return undefined;
 
     const dot = dotRef.current;
-    const ring = ringRef.current;
-    const halo = haloRef.current;
-    if (!dot || !ring || !halo) return undefined;
+    const lead = leadRef.current;
+    const mid = midRef.current;
+    const tail = tailRef.current;
+    if (!dot || !lead || !mid || !tail) return undefined;
     if (window.matchMedia("(pointer: coarse)").matches) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return undefined;
@@ -35,10 +39,14 @@ const CustomCursor = () => {
 
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
-    let rx = x;
-    let ry = y;
-    let hx = x;
-    let hy = y;
+    let lx = x;
+    let ly = y;
+    let mx = x;
+    let my = y;
+    let tx = x;
+    let ty = y;
+    let angle = 0;
+    let stretch = 0; // 0 at rest, 1 at full speed
     let hovering = false;
     let pressed = false;
     let visible = false;
@@ -47,33 +55,50 @@ const CustomCursor = () => {
     const show = () => {
       if (visible) return;
       visible = true;
-      dot.classList.add("is-active");
-      ring.classList.add("is-active");
-      halo.classList.add("is-active");
+      [dot, lead, mid, tail].forEach((el) => el.classList.add("is-active"));
     };
 
     const loop = () => {
       frame = 0;
 
-      // The ring catches up fast, the halo drifts behind it.
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      hx += (x - hx) * 0.1;
-      hy += (y - hy) * 0.1;
+      // Speed of the pointer since the last frame sets the stretch.
+      const dx = x - lx;
+      const dy = y - ly;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.6) angle = Math.atan2(dy, dx);
+      stretch += (Math.min(dist / 26, 1) - stretch) * 0.3;
 
-      const ringScale = pressed ? 0.8 : hovering ? 1.42 : 1;
-      const dotScale = pressed ? 1.5 : hovering ? 0.45 : 1;
+      // Each drop catches up at its own rate; the tail drifts the most.
+      lx += (x - lx) * 0.42;
+      ly += (y - ly) * 0.42;
+      mx += (x - mx) * 0.2;
+      my += (y - my) * 0.2;
+      tx += (x - tx) * 0.1;
+      ty += (y - ty) * 0.1;
 
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${dotScale})`;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${ringScale})`;
-      halo.style.transform = `translate3d(${hx}px, ${hy}px, 0) translate(-50%, -50%)`;
+      const base = pressed ? 0.72 : hovering ? 1.45 : 1;
+      const speedOut = 1 + stretch * (hovering ? 0.35 : 0.8);
+      const speedIn = 1 - stretch * 0.3;
 
-      // Stop when everything has caught up, so idle pages burn no frames.
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${
+        pressed ? 1.6 : hovering ? 0.5 : 1
+      })`;
+      lead.style.transform = `translate3d(${lx}px, ${ly}px, 0) translate(-50%, -50%) rotate(${angle}rad) scale(${
+        base * speedOut
+      }, ${base * speedIn})`;
+      mid.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%) rotate(${angle}rad) scale(${
+        base * (1 + stretch * 0.45)
+      }, ${1 - stretch * 0.2})`;
+      tail.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%) scale(${
+        base * (1 + stretch * 0.3)
+      })`;
+
       const moving =
-        Math.abs(x - rx) > 0.2 ||
-        Math.abs(y - ry) > 0.2 ||
-        Math.abs(x - hx) > 0.2 ||
-        Math.abs(y - hy) > 0.2;
+        Math.abs(x - lx) > 0.2 ||
+        Math.abs(y - ly) > 0.2 ||
+        Math.abs(x - tx) > 0.2 ||
+        Math.abs(y - ty) > 0.2 ||
+        stretch > 0.01;
       if (moving) frame = requestAnimationFrame(loop);
     };
 
@@ -84,9 +109,9 @@ const CustomCursor = () => {
     const onMove = (e) => {
       x = e.clientX;
       y = e.clientY;
-      // The bead sits on the true pointer, even before the next frame
+      // The sharp point sits on the true pointer, even before the next frame
       dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${
-        pressed ? 1.5 : hovering ? 0.45 : 1
+        pressed ? 1.6 : hovering ? 0.5 : 1
       })`;
       show();
       kick();
@@ -97,7 +122,6 @@ const CustomCursor = () => {
         "a, button, .magnetic, .project-row, .btn, input, textarea, label"
       );
       hovering = Boolean(target);
-      ring.classList.toggle("is-hover", hovering);
       kick();
     };
 
@@ -130,8 +154,9 @@ const CustomCursor = () => {
 
   return createPortal(
     <>
-      <div ref={haloRef} className="cursor-halo" aria-hidden="true" />
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
+      <div ref={tailRef} className="cursor-blob cursor-blob--tail" aria-hidden="true" />
+      <div ref={midRef} className="cursor-blob cursor-blob--mid" aria-hidden="true" />
+      <div ref={leadRef} className="cursor-blob cursor-blob--lead" aria-hidden="true" />
       <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
     </>,
     document.body

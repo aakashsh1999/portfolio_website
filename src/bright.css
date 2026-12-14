@@ -807,17 +807,21 @@ body {
 }
 
 /* ---------------- Cursor ---------------- */
-.cursor-halo {
-  opacity: 0.9;
-}
-
-[data-theme="dark"] .cursor-halo {
+/* On the dark page the drop can glow harder */
+[data-theme="dark"] .cursor-blob--lead.is-active {
   opacity: 1;
 }
 
+[data-theme="dark"] .cursor-blob--mid.is-active {
+  opacity: 0.62;
+}
+
+[data-theme="dark"] .cursor-blob--tail.is-active {
+  opacity: 0.42;
+}
+
 [data-theme="dark"] .cursor-dot {
-  box-shadow: 0 0 0 1.5px rgba(11, 14, 19, 0.45),
-    0 0 16px rgba(88, 211, 164, 0.6);
+  box-shadow: 0 0 0 1px rgba(11, 14, 19, 0.5), 0 0 12px rgba(88, 211, 164, 0.8);
 }
 
 /* ---------------- Hero facts strip ---------------- */

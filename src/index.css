@@ -249,10 +249,9 @@ textarea {
   transition: width 80ms linear;
 }
 
-/* Cursor: a lit dot, a colour ring that spins, and a soft halo */
+/* Cursor: a liquid drop that trails and stretches with speed */
 .cursor-dot,
-.cursor-ring,
-.cursor-halo {
+.cursor-blob {
   position: fixed;
   top: 0;
   left: 0;
@@ -262,14 +261,10 @@ textarea {
   will-change: transform;
   /* Moved with transform from JS; centered on the hotspot */
   transform: translate(-50%, -50%);
-  transition: opacity 0.18s ease;
+  transition: opacity 0.2s ease;
 }
 
-.cursor-halo {
-  z-index: 9997;
-}
-
-.cursor-ring {
+.cursor-blob {
   z-index: 9998;
 }
 
@@ -277,79 +272,56 @@ textarea {
   z-index: 9999;
 }
 
-.cursor-dot.is-active,
-.cursor-ring.is-active,
-.cursor-halo.is-active {
+/* The sharp point, so clicks stay exact */
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(15, 122, 85, 0.55), 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+/* Three drops, each slower than the one in front, so they merge */
+.cursor-blob--lead {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 36% 30%, #d7ff7a 0%, #a3e635 40%, #34d399 100%);
+  filter: blur(2px);
+}
+
+.cursor-blob--mid {
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle at 42% 36%, #a3e635 0%, #34d399 55%, rgba(52, 211, 153, 0) 100%);
+  filter: blur(7px);
+}
+
+.cursor-blob--tail {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(
+    circle at 46% 40%,
+    #34d399 0%,
+    #14b8a6 46%,
+    rgba(139, 92, 246, 0.4) 78%,
+    rgba(139, 92, 246, 0) 100%
+  );
+  filter: blur(12px);
+}
+
+.cursor-dot.is-active {
   opacity: 1;
 }
 
-/* Soft light that trails the pointer, so the move has depth */
-.cursor-halo {
-  width: 130px;
-  height: 130px;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent) 24%, transparent) 0%,
-    color-mix(in srgb, var(--accent-3) 10%, transparent) 42%,
-    transparent 68%
-  );
-  filter: blur(8px);
+.cursor-blob--lead.is-active {
+  opacity: 0.92;
 }
 
-/* The hot spot: a small lit bead */
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: radial-gradient(
-    circle at 34% 30%,
-    #fff 0%,
-    #fff 24%,
-    var(--accent) 68%
-  );
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5),
-    0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
+.cursor-blob--mid.is-active {
+  opacity: 0.55;
 }
 
-/* The ring: a thin multi-colour light that runs around the edge */
-.cursor-ring {
-  width: 46px;
-  height: 46px;
-  padding: 3px;
-  /* Keep only the outer band, so the middle stays open */
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-.cursor-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  /* Vivid in both themes, so the ring never sinks into the page */
-  background: conic-gradient(
-    from 0deg,
-    #34d399 0deg,
-    #a3e635 80deg,
-    #8b5cf6 160deg,
-    #fb923c 240deg,
-    #34d399 320deg
-  );
-  animation: cursor-ring-spin 5s linear infinite;
-  will-change: transform;
-}
-
-@keyframes cursor-ring-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor-ring::before {
-    animation: none;
-  }
+.cursor-blob--tail.is-active {
+  opacity: 0.34;
 }
 
 .scroll-progress {
