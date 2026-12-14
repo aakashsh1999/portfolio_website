@@ -831,3 +831,52 @@ textarea:focus-visible {
     radial-gradient(220px 200px at 112% -6%, rgba(255, 166, 61, 0.18), transparent 66%),
     linear-gradient(150deg, #0f6b4b 0%, #06301f 100%);
 }
+
+/* =========================================================
+   Spring motion + number polish.
+   JS drives the transforms (src/spring.js), so the CSS
+   easing must step aside or the two fight each other.
+   ========================================================= */
+
+.magnetic {
+  transition: none;
+}
+
+/* Press feedback: quick squash, springs back on release */
+.btn:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 90ms;
+}
+
+/* A card that leans under the pointer lifts a little more */
+[data-tilt].is-tilting {
+  box-shadow: var(--lift-3), var(--edge-light);
+}
+
+/* Numbers keep one width while they count, so nothing jumps */
+.stats__item strong,
+.hero__facts dd,
+.experience__period,
+.brand-stat strong,
+.section::after {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Display headings stay tight, as the motion system asks */
+.section__header h2,
+.hero__brand,
+.big-cta__title {
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic {
+    transform: none !important;
+  }
+
+  [data-tilt],
+  [data-tilt].is-tilting {
+    transform: none !important;
+  }
+}
