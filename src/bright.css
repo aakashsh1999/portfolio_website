@@ -807,16 +807,17 @@ body {
 }
 
 /* ---------------- Cursor ---------------- */
-.cursor-dot {
-  background: var(--accent);
+.cursor-halo {
+  opacity: 0.9;
 }
 
-.cursor-ring {
-  border-color: var(--accent);
+[data-theme="dark"] .cursor-halo {
+  opacity: 1;
 }
 
-.cursor-ring.is-hover {
-  background: var(--accent-wash);
+[data-theme="dark"] .cursor-dot {
+  box-shadow: 0 0 0 1.5px rgba(11, 14, 19, 0.45),
+    0 0 16px rgba(88, 211, 164, 0.6);
 }
 
 /* ---------------- Hero facts strip ---------------- */
